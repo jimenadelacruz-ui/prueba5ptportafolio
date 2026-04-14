@@ -1,0 +1,1025 @@
+/* ---------------- RESET ---------------- */
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+
+display:flex;
+flex-direction:column;
+min-height:100vh;
+
+overflow-x:hidden;
+
+/* fondo SIEMPRE gris */
+background:#f0f0f0;
+}
+
+
+/* ---------------- NAV ---------------- */
+
+.nav{
+display:flex;
+width:100%;
+padding:10px 20px 0 20px;
+gap:6px;
+}
+
+
+/* pestañas */
+
+.tab{
+flex:1;
+text-align:center;
+
+text-decoration:none;
+padding:10px 0;
+font-size:13px;
+font-weight:600;
+color:#4b6ea8;
+
+border-radius:12px 12px 0 0;
+margin-bottom:-2px;
+
+box-shadow:0 -2px 5px rgba(0,0,0,0.05);
+
+/* transición */
+transition:all 0.2s ease;
+}
+
+/* TEXTO NEGRO EN TABS */
+.tab.datara,
+.tab.archivia,
+.tab.mexicolor,
+.tab.lorem,
+.tab.talaverita,
+.tab.ensayos{
+color:#000;
+}
+
+
+/* COLORES BASE (apagados) */
+
+.tab.inicio{ background:#dcdcdc; }
+.tab.datara{ background:#ff3366; }
+.tab.archivia{ background:#FFD845; }
+.tab.mexicolor{ background:#639a02; }
+.tab.lorem{ background:#ff3131; }
+.tab.talaverita{ background:#8e9cb0; }
+.tab.ensayos{ background:#c3a5c1; }
+
+
+/* hover */
+
+.tab:hover{
+transform:translateY(-2px);
+}
+
+
+/* ---------------- HERO (FOLDER) ---------------- */
+
+.hero{
+flex:1;
+position:relative;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+padding:20px;
+
+/* conexión con pestaña */
+border-radius:0 18px 18px 18px;
+
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+transition: background 0.3s ease;
+}
+
+
+/* ---------------- COLORES POR SECCIÓN ---------------- */
+
+body.inicio .hero{
+background:#e6e6e6;
+}
+
+body.datara .hero{
+background:#ff3366;
+}
+
+body.archivia .hero{
+background:#FFD845;
+}
+
+body.mexicolor .hero{
+background:#639a02;
+}
+
+body.lorem .hero{
+background:#ff3131;
+}
+
+body.talaverita .hero{
+background:#8e9cb0;
+}
+
+body.ensayos .hero{ 
+background:#c3a5c1; 
+}
+
+
+/* ---------------- PESTAÑA ACTIVA (SINCRONIZADA) ---------------- */
+
+body.inicio .tab.inicio,
+body.datara .tab.datara,
+body.archivia .tab.archivia,
+body.mexicolor .tab.mexicolor,
+body.lorem .tab.lorem,
+body.talaverita .tab.talaverita,
+body.ensayos .tab.ensayos{
+transform:translateY(3px);
+box-shadow:none;
+z-index:3;
+}
+
+/* color activo = mismo que hero */
+
+body.inicio .tab.inicio{ background:#e6e6e6; }
+body.datara .tab.datara{ background:#ff3366; }
+body.archivia .tab.archivia{ background:#FFD845; }
+body.mexicolor .tab.mexicolor{ background:#639a02; }
+body.lorem .tab.lorem{ background:#ff3131; }
+body.talaverita .tab.talaverita{ background:#8e9cb0; }
+body.ensayos .tab.ensayos{ background:#c3a5c1; }
+
+
+/* ---------------- LOGO ---------------- */
+
+.logo{
+position:absolute;
+top:60px;
+left:60px;
+
+width:400px;
+height:auto;
+}
+
+
+/* ---------------- JIMENA ---------------- */
+
+.about-link{
+display:inline-block;
+}
+
+.jimena{
+position:absolute;
+top:10px;
+left:880px;
+
+width:400px;
+height:auto;
+
+transform:rotate(10deg) scale(0.70);
+
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+cursor:pointer;
+}
+
+/* HOVER */
+.about-link:hover .jimena{
+transform:rotate(0deg) scale(1);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.about-text{
+position:absolute;
+top:420px;
+left:950px;
+
+font-size:14px;
+font-weight:600;
+color:#4b6ea8;
+
+opacity:0;
+transition:0.3s;
+}
+
+/* aparece en hover */
+.about-link:hover .about-text{
+opacity:1;
+transform:translateY(-5px);
+}
+
+.contacto{
+position:absolute;
+top:380px;
+left:70px;
+
+display:flex;
+flex-direction:row;
+gap:20px;
+align-items: center;
+}
+
+.contacto a{
+text-decoration:none;
+font-size:14px;
+color:#4b6ea8;
+font-weight:600;
+transition:0.2s;
+}
+
+.contacto a:hover{
+opacity:0.6;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.footer{
+background:#eeeeee;
+text-align:center;
+padding:10px;
+font-size:12px;
+color:#000000;
+}
+
+
+/* ---------------- GRID ---------------- */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+gap:20px;
+width:100%;
+max-width:1000px;
+}
+
+
+/* ---------------- CARD ---------------- */
+
+.card{
+display:block;
+color:inherit;
+text-decoration:none;
+position:relative;
+overflow:hidden;
+border-radius:12px;
+cursor:pointer;
+
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+/* ---------------- IMAGE CARD ---------------- */
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+
+filter: blur(3px) brightness(0.7);
+transition:0.3s;
+}
+
+.card:hover img{
+filter: blur(0) brightness(1);
+transform:scale(1.05);
+}
+
+
+/* overlay */
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.5);
+color:white;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+opacity:0;
+transition:0.3s;
+padding:15px;
+}
+
+.card:hover .overlay{
+opacity:1;
+}
+
+
+/* texto */
+
+.overlay h3{
+margin:0;
+font-size:18px;
+}
+
+.overlay p{
+font-size:13px;
+margin-top:5px;
+}
+
+/* ---------------- DATARA ---------------- */
+
+/* CONTENEDOR (columna) */
+.datara-container{
+display:flex;
+flex-direction:column;
+gap:30px;
+align-items:flex-end;   /*  se queda a la derecha como tu diseño */
+}
+
+/* CARD */
+.datara-card{
+background:white;
+padding:25px;
+border-radius:16px;
+
+width:100%;
+max-width:400px;
+
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+/* HOVER */
+.datara-card:hover{
+transform:translateY(-5px);
+}
+
+/* IMAGEN */
+.img-container{
+overflow:hidden;
+border-radius:12px;
+}
+
+.img-container img{
+width:100%;
+height:auto;
+object-fit:cover;
+transition:0.3s;
+}
+
+.datara-card:hover img{
+transform:scale(1.05);
+}
+
+/* LINK */
+.link-datara{
+display:inline-block;
+margin-top:15px;
+text-decoration:none;
+font-weight:600;
+color:#4b6ea8;
+border-bottom:2px solid transparent;
+transition:0.2s;
+}
+
+.link-datara:hover{
+border-bottom:2px solid #4b6ea8;
+}
+
+/* ---------------- ARCHIVIA ---------------- */
+
+/* CONTENEDOR (columna) */
+.archivia-container{
+display:flex;
+flex-direction:column;
+gap:30px;
+align-items:flex-end;   /* 👈 se queda a la derecha como tu diseño */
+}
+
+/* CARD */
+.archivia-card{
+background:white;
+padding:25px;
+border-radius:16px;
+
+width:100%;
+max-width:400px;
+
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+/* HOVER */
+.archivia-card:hover{
+transform:translateY(-5px);
+}
+
+/* IMAGEN */
+.img-container{
+overflow:hidden;
+border-radius:12px;
+}
+
+.img-container img{
+width:100%;
+height:auto;
+object-fit:cover;
+transition:0.3s;
+}
+
+.archivia-card:hover img{
+transform:scale(1.05);
+}
+
+/* LINK */
+.link-archivia{
+display:inline-block;
+margin-top:15px;
+text-decoration:none;
+font-weight:600;
+color:#4b6ea8;
+border-bottom:2px solid transparent;
+transition:0.2s;
+}
+
+.link-archivia:hover{
+border-bottom:2px solid #4b6ea8;
+}
+
+
+
+/* ---------------- PROYECTO ---------------- */
+
+.proyecto{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:40px;
+max-width:1100px;
+width:100%;
+}
+
+.info{
+flex:1;
+min-width:700px;
+}
+
+.info h1{
+font-size:48px;
+font-weight:1000;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.info p{
+font-size:16px;
+line-height:1.6;
+max-width:600px;
+color:#1b1b1b;
+text-align:justify;
+}
+
+
+/* ---------------- MEDIA ---------------- */
+
+.media{
+width:100%;
+display:flex;
+flex-wrap:nowrap;
+gap:15px;
+align-items:center;
+}
+
+.media img{
+max-width:100%;
+height:auto;
+object-fit:contain;
+}
+
+
+/* ---------------- LOREM ---------------- */
+
+.media-lorem{
+display:grid;
+grid-template-columns:repeat(2, 1fr); 
+gap:15px;
+}
+
+/* base */
+.media-lorem img{
+width:100%;
+border-radius:10px;
+transition:0.3s;
+}
+
+/* hover */
+.media-lorem img:hover{
+transform:scale(1.05);
+}
+
+.media-lorem img:nth-child(1),
+.media-lorem img:nth-child(2){
+height:250px;
+object-fit:cover;
+}
+
+.media-lorem img:nth-child(3),
+.media-lorem img:nth-child(4),
+.media-lorem img:nth-child(5){
+height:300px;
+object-fit:cover;
+grid-column:1 / -1;
+}
+
+
+/* ---------------- MEXICOLOR ---------------- */
+
+.media-color{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:15px;
+}
+
+/* estilos base */
+.media-color img{
+width:100%;
+border-radius:10px;
+transition:0.3s;
+}
+
+/* hover */
+.media-color img:hover{
+transform:scale(1.05);
+}
+
+/*  PRIMERA IMAGEN (ocupa toda la fila) */
+.media-color img:nth-child(1){
+grid-column:1 / -1;
+}
+
+/*  FILA 2 (2,3,4) → ya caen normal en 3 columnas */
+
+/*  FILA 3 (5,6,7) → igual automático */
+
+/*  ÚLTIMA IMAGEN (8) */
+.media-color img:nth-child(5){
+grid-column:1 / -1;
+}
+
+/* galeria */
+
+/* ---------------- TALAVERITA ---------------- */
+
+.media-talaverita{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:15px;
+}
+
+/* estilos base */
+.media-talaverita img{
+width:100%;
+border-radius:10px;
+transition:0.3s;
+}
+
+/* hover */
+.media-talaverita img:hover{
+transform:scale(1.05);
+}
+
+/*  PRIMERA IMAGEN (ocupa toda la fila) */
+.media-talaverita img:nth-child(1){
+grid-column:1 / -1;
+}
+
+/*  FILA 2 (2,3,4) → ya caen normal en 3 columnas */
+
+/*  FILA 3 (5,6,7) → igual automático */
+
+/*  ÚLTIMA IMAGEN (8) */
+.media-talaverita img:nth-child(11){
+grid-column:1 / -1;
+}
+
+
+
+
+/* ---------------- SOBRE MI / MEDIA-ME ---------------- */
+
+.media-me{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:40px; /* espacio entre imagen y skills */
+}
+
+/* IMAGEN PRINCIPAL */
+.media-me > img{
+width:600px;
+max-width:100%;
+border-radius:12px;
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* IMAGEN SOBRE MI HOVER */
+.media-me > img{
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+cursor:pointer;
+}
+
+.media-me > img:hover{
+transform:scale(1.1); /* 👈 agranda */
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* CONTENEDOR DE ICONOS */
+.skills{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+
+flex-wrap:wrap; /* por si no caben en una línea */
+margin-top:15px;
+}
+
+/* ICONOS */
+.skills img{
+width:40px;
+height:auto;
+
+border-radius:10px;
+opacity:0.9;
+
+transition:0.3s;
+}
+
+/* HOVER */
+.skills img:hover{
+transform:scale(1.1);
+opacity:1;
+}
+
+/* ------------ ENSAYO ------------ */
+
+.img-container{
+overflow:hidden;
+border-radius:12px;
+}
+
+.img-container img{
+width:100%;
+height:auto;
+object-fit:cover;
+transition:0.3s;
+}
+
+.ensayo-card:hover img{
+transform:scale(1.05);
+}
+
+/* links ensayo */
+
+.link-ensayo{
+display:inline-block;
+margin-top:15px;
+text-decoration:none;
+font-weight:600;
+color:#4b6ea8;
+border-bottom:2px solid transparent;
+transition:0.2s;
+}
+
+.link-ensayo:hover{
+border-bottom:2px solid #4b6ea8;
+}
+
+.ensayos-container{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.ensayo-card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:300px;
+  text-align: center;
+
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.ensayo-card:hover{
+  transform:translateY(-5px);
+}
+
+/* links datara */
+
+.link-datara{
+display:inline-block;
+margin-top:15px;
+text-decoration:none;
+font-weight:600;
+color:#4b6ea8;
+border-bottom:2px solid transparent;
+transition:0.2s;
+}
+
+.link-datara:hover{
+border-bottom:2px solid #4b6ea8;
+}
+
+.datara-container{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:30px;
+justify-items:center;
+}
+
+.datara-card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:100%;
+  max-width:600px;
+
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.datara-card:hover{
+  transform:translateY(-5px);
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width:768px){
+
+/* NAV (intocable) */
+.nav{
+position:fixed;
+top:50%;
+right:0;
+transform:translateY(-50%);
+flex-direction:column;
+align-items:flex-end;
+gap:10px;
+z-index:100;
+pointer-events:none;
+}
+
+.tab{
+width:40px;
+height:120px;
+display:flex;
+align-items:center;
+justify-content:center;
+writing-mode:vertical-rl;
+border-radius:0 12px 12px 0;
+font-size:12px;
+pointer-events:auto;
+}
+
+/* compensación para el nav */
+body{
+padding-right:60px;
+}
+
+/* HERO */
+.hero{
+padding:20px;
+}
+
+/* LOGOS */
+.logo{
+position:relative;
+width:100%;
+max-width:250px;
+left:0;
+top:0;
+margin-bottom:10px;
+}
+
+.about-link{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+/* FOTO */
+.jimena{
+position:relative;   
+top:0;
+left:0;
+
+width:100%;
+max-width:220px;
+
+transform:rotate(5deg) scale(1); /* menos exagerado en mobile */
+margin-top:20px;
+}
+
+/* quitamos hover en mobile (no existe) */
+.about-link:hover .jimena{
+transform:rotate(5deg) scale(1);
+box-shadow:none;
+}
+
+/* TEXTO SOBRE MI */
+.about-text{
+position:relative;
+top:0;
+left:0;
+
+opacity:1; /*  siempre visible */
+transform:none;
+
+margin-top:10px;
+font-size:13px;
+}
+
+/* CONTACTO */
+.contacto{
+position:relative;   
+top:0;
+left:0;
+
+margin-top:20px;
+
+display:flex;
+flex-direction:row;
+flex-wrap:wrap;      
+justify-content:center;
+gap:15px;
+}
+
+/* links */
+.contacto a{
+font-size:13px;
+}
+
+/* PROYECTO (estructura intacta) */
+.proyecto{
+flex-direction:column;
+align-items:center;
+text-align:center;
+gap:25px;
+}
+
+/* FIX REAL */
+.info{
+flex:1;
+min-width:0; 
+width:100%;
+max-width:100%;
+margin:0 auto;
+padding:15px;
+box-sizing:border-box;
+
+background:white;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+/* texto */
+.info h1{
+font-size:14px;
+margin-bottom:10px;
+}
+
+.info p{
+font-size:14px;
+line-height:1.6;
+text-align:justify;
+}
+
+/* GRID */
+.grid{
+grid-template-columns:1fr;
+padding:10px;
+}
+
+/* CARDS */
+.card{
+display:block;
+position:relative;
+z-index:1;
+width:100%;
+}
+
+/* imagen */
+.card img{
+width:100%;
+height:auto;
+object-fit:cover;
+filter:none;
+}
+
+/* overlay */
+.overlay{
+opacity:1;
+background:rgba(0,0,0,0.3);
+pointer-events:none;
+}
+
+
+/* CONTENEDORES DE IMÁGENES (TODO EN COLUMNA) */
+.media,
+.media-3,
+.media-eloy,
+.media-sketch,
+.media-gallery{
+display:flex !important;
+flex-direction:column !important;
+align-items:stretch;
+gap:12px;
+}
+
+/* IMÁGENES UNIFORMES (FIX PROCESOS) */
+.media img,
+.media-3 img,
+.media-eloy img,
+.media-sketch img,
+.media-gallery img{
+width:100%;
+height:auto !important;
+object-fit:cover;
+display:block;
+margin:0;
+border-radius:10px;
+}
+
+/* SOLO FIX PARA media-single */
+.media-single{
+display:flex;
+justify-content:center;   
+align-items:flex-start;  
+width:100%;
+max-width:calc(100% - 90px);
+margin:0 auto;
+}
+
+.media-single img{
+width:100%;
+max-width:100%;
+height:auto;
+display:block;
+}
+
+/* seguridad */
+img{
+max-width:100%;
+}
+
+/* ENSAYOS EN COLUMNA MOBILE */
+.ensayos-container{
+display:grid; /* 👈 aseguras que siga siendo grid */
+grid-template-columns:1fr;
+gap:20px;
+justify-items:center;
+}
+
+.media-me{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:40px;
+}
+
+/* PRIMERA IMAGEN (LA GRANDE) */
+.media-me > img:first-child{
+width:600px;
+max-width:100%;
+}
+
+/* CONTENEDOR DE ICONOS */
+.skills{
+display:flex;
+flex-direction:row;   /* fila */
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;       /* por si no caben */
+}
+
+/* ICONOS */
+.skills img{
+width:50px;
+height:auto;
+}
+
+}
